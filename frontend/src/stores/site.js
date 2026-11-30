@@ -257,6 +257,8 @@ export const useSiteStore = defineStore('site', {
       codeBlocksTheme: '',
       contentWidth: 'full',
       sidebarPosition: 'left',
+      // -> `menu` or `tree`, see `TreeSidebar`
+      sidebarMode: 'menu',
       tocPosition: 'right',
       invertPositionsForRtl: true,
       showPrintBtn: true,

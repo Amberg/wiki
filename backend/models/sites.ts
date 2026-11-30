@@ -317,6 +317,8 @@ class Sites {
           injectBody: '',
           contentWidth: 'full',
           sidebarPosition: 'left',
+          // -> The page's navigation menu; `tree` swaps in the whole site tree
+          sidebarMode: 'menu',
           tocPosition: 'right',
           invertPositionsForRtl: true,
           showPrintBtn: true,
@@ -874,6 +876,8 @@ class Sites {
           injectBody: '',
           contentWidth: 'full',
           sidebarPosition: 'left',
+          // -> The page's navigation menu; `tree` swaps in the whole site tree
+          sidebarMode: 'menu',
           tocPosition: 'right',
           invertPositionsForRtl: true,
           showPrintBtn: true,

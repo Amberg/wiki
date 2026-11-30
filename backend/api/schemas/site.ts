@@ -554,6 +554,12 @@ export async function registerSchemas(app: FastifyInstance): Promise<void> {
             type: 'string',
             enum: ['off', 'left', 'right']
           },
+          sidebarMode: {
+            type: 'string',
+            enum: ['menu', 'tree'],
+            description:
+              "What the sidebar holds: the navigation menu resolved for the page being read (`menu`), or the site's page tree in the current locale, folded open down to that page (`tree`)."
+          },
           tocPosition: {
             type: 'string',
             enum: ['off', 'left', 'right']

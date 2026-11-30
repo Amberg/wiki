@@ -94,7 +94,9 @@
             <nav-browse-menu :offset="[-5, 5]" />
           </w-btn>
         </div>
-        <nav-sidebar />
+        <!-- -> The theme's `sidebarMode` decides between the page's menu and the site tree -->
+        <tree-sidebar v-if="isTreeSidebar" />
+        <nav-sidebar v-else />
         <!-- -> Edit Nav is the whole bar now, so it is also what decides whether there is one -->
         <w-bar v-if="showEditNav" class="sidebar-footerbtns text-white" dense flush>
           <w-btn class="flex-1" icon="la:dharmachakra" label="Edit Nav" flat>
@@ -202,6 +204,7 @@ import HeaderNav from '@/components/HeaderNav.vue'
 import LocaleSelectorMenu from '@/components/LocaleSelectorMenu.vue'
 import NavBrowseMenu from '@/components/NavBrowseMenu.vue'
 import NavSidebar from '@/components/NavSidebar.vue'
+import TreeSidebar from '@/components/TreeSidebar.vue'
 import NavEditMenu from '@/components/NavEditMenu.vue'
 import MainOverlayDialog from '@/components/MainOverlayDialog.vue'
 
@@ -329,7 +332,14 @@ const showSidebarBtn = computed(() => {
   return isSidebarAvailable.value && !isWideViewport.value && !isNarrowSidebarOpen.value
 })
 
+/** Whether the sidebar shows the site's page tree rather than the page's menu. */
+const isTreeSidebar = computed(() => siteStore.theme.sidebarMode === 'tree')
+
+// -> The icon rail stands for "this page has no menu", which the tree never is short of
 const isSidebarMini = computed(() => {
+  if (isTreeSidebar.value) {
+    return false
+  }
   return ['hide', 'hideExact'].includes(pageStore.navigationMode) || !pageStore.navigationId
 })
 
@@ -392,6 +402,8 @@ const showEditNav = computed(() => {
   return (
     // -> A page, or the folder at a path with none: a path with neither has no navigation to set
     Boolean(pageStore.navEntryId) &&
+    // -> The tree has no menu on screen for it to edit
+    !isTreeSidebar.value &&
     userStore.authenticated &&
     userStore.pagePermissions.includes('manage:navigation') &&
     isAtLeastSm.value

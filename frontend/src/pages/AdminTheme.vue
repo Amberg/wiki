@@ -300,6 +300,26 @@
                 :options="rightLeftOptions" />
             </w-item-section>
           </w-item>
+          <!-- -> What the sidebar holds, the page's menu or the whole page tree -->
+          <w-separator class="my-2" inset />
+          <w-item>
+            <blueprint-icon icon="tree-structure" />
+            <w-item-section>
+              <w-item-label>{{ t(`admin.theme.sidebarMode`) }}</w-item-label>
+              <w-item-label caption>{{ t(`admin.theme.sidebarModeHint`) }}</w-item-label>
+            </w-item-section>
+            <w-item-section class="flex-none" style="min-width: 160px">
+              <w-select
+                outlined
+                v-model="state.config.sidebarMode"
+                :options="sidebarModeOptions"
+                emit-value
+                map-options
+                dense
+                :disable="state.config.sidebarPosition === `off`"
+                :aria-label="t(`admin.theme.sidebarMode`)" />
+            </w-item-section>
+          </w-item>
           <w-separator class="my-2" inset />
           <w-item>
             <blueprint-icon icon="index" />
@@ -465,6 +485,7 @@ function defaultConfig() {
     codeBlocksTheme: 'github-dark',
     contentWidth: 'full',
     sidebarPosition: 'left',
+    sidebarMode: 'menu',
     tocPosition: 'right',
     invertPositionsForRtl: true,
     showPrintBtn: true,
@@ -493,6 +514,11 @@ const rightLeftOptions = computed(() => [
   { label: t('admin.theme.positionHide'), value: 'off' },
   { label: t('admin.theme.positionLeft'), value: 'left' },
   { label: t('admin.theme.positionRight'), value: 'right' }
+])
+
+const sidebarModeOptions = computed(() => [
+  { label: t('admin.theme.sidebarModeMenu'), value: 'menu' },
+  { label: t('admin.theme.sidebarModeTree'), value: 'tree' }
 ])
 
 // -> Font names are proper names and stay as they are; only the last entry is a description
@@ -892,6 +918,7 @@ async function save() {
       injectBody: state.config.injectBody,
       contentWidth: state.config.contentWidth,
       sidebarPosition: state.config.sidebarPosition,
+      sidebarMode: state.config.sidebarMode,
       tocPosition: state.config.tocPosition,
       invertPositionsForRtl: state.config.invertPositionsForRtl,
       showPrintBtn: state.config.showPrintBtn,

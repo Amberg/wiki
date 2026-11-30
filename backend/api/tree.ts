@@ -475,7 +475,7 @@ async function routes(app: FastifyInstance) {
       schema: {
         summary: 'Browse the tree as a reader',
         description:
-          "Lists one folder for the sidebar's browse menu: the pages a reader may open and the folders holding some, with assets, hidden pages and dead-end folders left out.\n\nA page and a folder can share a path — `/foo/bar` alongside the folder of pages under it — and such a pair comes back as a single entry with both `isPage` and `isFolder` set, since a reader sees one name with two ways in.\n\nReadable without a session, because a wiki is browsed by people who are not logged in — an anonymous request sees only published pages with no password on them, which is exactly what the page view itself would serve them. Requires the site's `browse` or `listFolderChildren` feature to be on.",
+          "Lists one folder for the sidebar's browse menu: the pages a reader may open and the folders holding some, with assets, hidden pages and dead-end folders left out.\n\nA page and a folder can share a path — `/foo/bar` alongside the folder of pages under it — and such a pair comes back as a single entry with both `isPage` and `isFolder` set, since a reader sees one name with two ways in.\n\nReadable without a session, because a wiki is browsed by people who are not logged in — an anonymous request sees only published pages with no password on them, which is exactly what the page view itself would serve them. Requires the site's `browse` or `listFolderChildren` feature to be on, or its sidebar to show the tree (`theme.sidebarMode`).",
         tags: ['Tree'],
         params: siteIdParam,
         querystring: {
@@ -534,7 +534,10 @@ async function routes(app: FastifyInstance) {
         two to drift apart.
       */
       const features = site.config?.features
-      if (!features?.browse && !features?.listFolderChildren) {
+      // -> Or the tree sidebar (`theme.sidebarMode`), which walks this same listing level by
+      //    level -- a site showing every reader its tree has nothing left to hide from Browse
+      const treeSidebar = site.config?.theme?.sidebarMode === 'tree'
+      if (!features?.browse && !features?.listFolderChildren && !treeSidebar) {
         return reply.forbidden('Browsing is disabled on this site.')
       }
       const level = await WIKI.models.tree.browse({
